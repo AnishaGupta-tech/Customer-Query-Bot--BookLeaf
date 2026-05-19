@@ -1,6 +1,205 @@
-# Customer-Query-Bot--BookLeaf
+# Customer Query Bot – BookLeaf
 
-n8n-json:
+AI-powered multi-channel customer support automation built using **n8n**, **OpenAI**, and **Supabase** for handling publishing-related author queries at scale.
+
+## Overview
+
+This project was created as part of the AI Automation Specialist technical assignment for BookLeaf Publishing. The workflow is designed to automate customer support operations by intelligently answering author queries related to publishing timelines, royalties, dashboard access, add-on services, author copies, sales reports, and more.
+
+The system combines:
+
+* AI-based query understanding
+* Knowledge-base driven responses
+* Database-driven status retrieval
+* Confidence-based escalation logic
+* Query logging and workflow automation
+
+
+## Features
+
+### AI Query Understanding
+
+Uses OpenAI-powered natural language processing to:
+
+* Understand author intent
+* Classify query type
+* Decide whether to use:
+
+  * Internal knowledge base
+  * Supabase data lookup
+  * Human escalation
+
+
+### Knowledge Base Integration
+
+Integrated a large structured FAQ knowledge base covering:
+
+* Publishing timelines
+* Royalty payouts
+* Dashboard access
+* Add-on services
+* Author copies
+* Distribution
+* Policies
+* Bestseller package support
+* Technical troubleshooting
+
+The AI agent responds contextually using only approved internal documentation.
+
+
+### Supabase Integration
+
+The workflow connects with a Supabase database containing mocked author records such as:
+
+* Email
+* Book title
+* Final submission date
+* Book live date
+* Royalty status
+* ISBN
+* Add-on services
+
+This allows real-time personalized responses like:
+
+* “Is my book live yet?”
+* “What is my royalty status?”
+* “Which add-ons are active?”
+* “When was my final submission received?”
+
+
+### Confidence-Based Escalation
+
+If AI confidence falls below 80%:
+
+* Query is escalated automatically
+* Notification email is sent to a human support agent
+* Prevents hallucinated or unverified responses
+
+
+### Query Logging
+
+All conversations are logged into Supabase including:
+
+* User query
+* AI response
+* Session ID
+* Timestamp
+
+Useful for:
+
+* Auditing
+* Analytics
+* Support history
+* Future AI improvement
+
+
+### Error Handling
+
+Implemented fallback handling for:
+
+* Missing author records
+* Ambiguous matches
+* Low-confidence responses
+* Unsupported queries
+* Database failures
+
+## Tech Stack
+
+### Automation & Workflow
+
+* n8n
+
+### AI & NLP
+
+* OpenAI GPT
+* Prompt Engineering
+
+### Database
+
+* Supabase
+
+### Integrations
+
+* Gmail API
+* Webhooks
+* Chat Trigger Interface
+
+
+## Workflow Architecture
+
+### Main Workflow Flow
+
+1. User sends query
+2. AI agent analyzes intent
+3. Determines:
+
+   * Knowledge base query
+   * Database query
+   * Escalation requirement
+4. Fetches author data from Supabase
+5. Generates contextual response
+6. Logs interaction into database
+7. Escalates if confidence is low
+
+
+## Included Components
+
+### Repository Includes
+
+* Complete n8n workflow JSON
+* AI agent configuration
+* Prompt engineering setup
+* Supabase integration flow
+* Escalation logic
+* Logging workflow
+
+
+## Demo Video
+
+A complete walkthrough video is included covering:
+
+* Workflow architecture
+* Tool selection
+* AI routing logic
+* Database integration
+* Escalation handling
+* Future scalability improvements
+
+Drive Link:
+(https://drive.google.com/drive/folders/1OU5RFlEuHH27kxzInWP-jv7YAmwUJfBP?usp=sharing)
+
+## Intermediate Task – Identity Unification Logic
+
+Also designed a scalable identity unification approach for matching authors across:
+
+* Email
+* WhatsApp
+* Dashboard profiles
+* Instagram handles
+
+Implemented conceptually using:
+
+* Fuzzy matching
+* Similarity scoring
+* AI-assisted verification
+* Confidence thresholds
+* Manual verification fallback
+
+## Future Improvements
+
+Given more time, the system can be extended with:
+
+* Vector database memory
+* Multi-agent orchestration
+* WhatsApp & Instagram live integrations
+* RAG-based retrieval pipelines
+* Advanced author profiling
+* Real-time analytics dashboard
+* Human support dashboard
+* Continuous learning from escalated tickets
+
+
+N8N WORKFLOW JSON:
 
 {
   "nodes": [
